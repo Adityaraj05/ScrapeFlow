@@ -19,12 +19,14 @@ Rivet MRO custom application proof of concept. The **Scrapling** library in this
 
 ## Get the code
 
+**Public repo:** [github.com/Adityaraj05/ScrapeFlow](https://github.com/Adityaraj05/ScrapeFlow)
+
 ```bash
-git clone <YOUR_REPO_URL>
-cd <YOUR_REPO_FOLDER>
+git clone https://github.com/Adityaraj05/ScrapeFlow.git
+cd ScrapeFlow
 ```
 
-(If you already have this folder, open a terminal **inside the repo root** — the same directory that contains `backend/` and `frontend/`.)
+(If you already have this project locally, use a terminal **inside the repo root** — the folder that contains `backend/` and `frontend/`.)
 
 ---
 
@@ -95,29 +97,28 @@ The UI talks to the API at `http://127.0.0.1:8000` when you use localhost. Keep 
 
 ---
 
-## Push to GitHub
+## Git remotes (for maintainers)
 
-1. Create a **new empty repository** on GitHub (no README if you already have one locally).
-
-2. In your project root (where `README.md` lives):
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: Rivet MRO scrape POC"
-git branch -M main
-git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
-git push -u origin main
-```
-
-If the repo already exists and has a remote:
+This repo is published at **https://github.com/Adityaraj05/ScrapeFlow.git**.  
+Upstream Scrapling (optional) can stay as a second remote:
 
 ```bash
 git remote -v
+# origin    → https://github.com/Adityaraj05/ScrapeFlow.git
+# upstream  → https://github.com/D4Vinci/Scrapling.git   (if configured)
+```
+
+**Push updates** (after you commit locally):
+
+```bash
 git push -u origin main
 ```
 
-Add a `.gitignore` if needed — this repo already ignores `frontend/node_modules/`, `frontend/.next/`, and `.venv` patterns.
+If GitHub shows **403 Permission denied**, you’re logged into a different GitHub account in Git than the one that owns `Adityaraj05/ScrapeFlow`. Fix by signing in as **Adityaraj05** (GitHub CLI: `gh auth login`, or use a [Personal Access Token](https://github.com/settings/tokens) with `repo` scope, or [SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) with the correct key).
+
+If the remote `main` has an unrelated first commit (e.g. only README on GitHub) and push is rejected, either merge with `git pull origin main --allow-unrelated-histories` or overwrite with `git push origin main --force` (only if you intend to replace what’s on GitHub).
+
+`.gitignore` already excludes `frontend/node_modules/`, `frontend/.next/`, and virtualenvs.
 
 ---
 
