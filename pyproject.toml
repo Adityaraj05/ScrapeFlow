@@ -95,13 +95,7 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/D4Vinci/Scrapling"
-Changelog = "https://github.com/D4Vinci/Scrapling/releases"
-Documentation = "https://scrapling.readthedocs.io/en/latest/"
 Repository = "https://github.com/D4Vinci/Scrapling"
-"Bug Tracker" = "https://github.com/D4Vinci/Scrapling/issues"
-"Discord" = "https://discord.gg/EMgGbDceNQ"
-"Release Notes" = "https://github.com/D4Vinci/Scrapling/releases"
 
 [project.scripts]
 scrapling = "scrapling.cli:main"
@@ -124,4 +118,3 @@ check_untyped_defs = true
 pythonVersion = "3.10"
 typeCheckingMode = "basic"
 include = ["scrapling"]
-ignore = ["tests", "benchmarks.py"]

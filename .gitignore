@@ -104,7 +104,8 @@ coverage.xml
 output/*.html
 output/*/index.html
 
-# Sphinx
-docs/_build
 public/
-web/
+
+# Site scraper UI (Next.js)
+frontend/node_modules/
+frontend/.next/

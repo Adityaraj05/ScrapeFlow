@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #07080c;
+  --bg-elevated: #0e1016;
+  --surface: #12151d;
+  --surface-hover: #181c27;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #f0f2f7;
+  --muted: #8b93a8;
+  --muted-2: #5c6478;
+  --accent: #5b9dff;
+  --accent-bright: #8ab8ff;
+  --accent-dim: #3d7ae8;
+  --accent-glow: rgba(91, 157, 255, 0.35);
+  --success: #34d399;
+  --danger: #f87171;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+}
+
+@layer base {
+  ::selection {
+    background: rgba(91, 157, 255, 0.35);
+    color: var(--text);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+  }
+}
+
+body {
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 50% -20%, rgba(61, 122, 232, 0.18), transparent 55%),
+    radial-gradient(ellipse 700px 450px at 100% 50%, rgba(139, 92, 246, 0.08), transparent 50%),
+    radial-gradient(ellipse 600px 400px at 0% 80%, rgba(52, 211, 153, 0.06), transparent 45%),
+    linear-gradient(180deg, var(--bg) 0%, #0a0b10 100%);
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .glass {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.35) inset,
+      0 24px 48px -24px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-gradient {
+    background: linear-gradient(120deg, var(--text) 0%, var(--accent-bright) 50%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glow-ring {
+    box-shadow:
+      0 0 0 1px var(--border-strong),
+      0 0 40px -8px var(--accent-glow);
+  }
+}
